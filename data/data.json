@@ -1,0 +1,71 @@
+{
+  "team": [
+    { "id": 1, "name": "Denver", "role": "Video Editor" },
+    { "id": 2, "name": "Alex", "role": "Graphic Designer" },
+    { "id": 3, "name": "Sam", "role": "Marketer" }
+  ],
+  "tasks": [
+    {
+      "id": 101,
+      "title": "Edit Nike Easter Video",
+      "description": "Compile raw footage into promotional video for Easter campaign",
+      "status": "pending",
+      "assignedTo": 1,
+      "client": "Nike",
+      "due": "2026-05-10",
+      "link": "https://drive.google.com/..."
+    },
+    {
+      "id": 102,
+      "title": "Design Social Media Banners",
+      "description": "Create custom graphics for Easter social media posts",
+      "status": "pending",
+      "assignedTo": 2,
+      "client": "Nike",
+      "due": "2026-04-08",
+      "link": "https://drive.google.com/..."
+    },
+    {
+      "id": 103,
+      "title": "Color Grade Product Video",
+      "description": "Apply professional color grading to shoe showcase video",
+      "status": "in-progress",
+      "assignedTo": 1,
+      "client": "Adidas",
+      "due": "2026-05-12",
+      "link": "https://drive.google.com/..."
+    },
+    {
+      "id": 104,
+      "title": "Create Marketing Infographics",
+      "description": "Design data-driven infographics for quarterly report",
+      "status": "in-progress",
+      "assignedTo": 2,
+      "client": "Internal",
+      "due": "2026-05-15",
+      "link": "https://drive.google.com/..."
+    },
+    {
+      "id": 105,
+      "title": "Review Campaign Assets",
+      "description": "Final review of all Easter campaign materials before launch",
+      "status": "review",
+      "assignedTo": 3,
+      "client": "Nike",
+      "due": "2026-04-26",
+      "link": "https://drive.google.com/..."
+    },
+    {
+      "id": 106,
+      "title": "Launch Campaign Monitoring",
+      "description": "Monitor and analyze initial campaign performance metrics",
+      "status": "completed",
+      "assignedTo": 3,
+      "client": "Nike",
+      "due": "2026-04-25",
+      "link": "https://drive.google.com/...",
+      "completedOn": "2026-04-26"
+    }
+  ]
+}
+

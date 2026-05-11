@@ -1,0 +1,25 @@
+{
+  "alerts": [
+    {
+      "id": 1,
+      "title": "Project Deadline Update",
+      "message": "All team members must submit final assets before 5 PM today.",
+      "author": "Deepa Admin",
+      "date": "2026-04-25"
+    },
+    {
+      "id": 2,
+      "title": "Client Feedback",
+      "message": "Nike has requested minor changes in the Easter campaign creatives.",
+      "author": "HR Team",
+      "date": "2026-04-24"
+    },
+    {
+      "id": 3,
+      "title": "Meeting Reminder",
+      "message": "Stand-up meeting at 10 AM tomorrow. Be prepared with updates.",
+      "author": "Admin",
+      "date": "2026-04-23"
+    }
+  ]
+}
