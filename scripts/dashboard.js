@@ -1,31 +1,40 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // global data
+
     let appData = {};
 
-    // LOAD DATA
     fetch("data/data.json")
         .then(res => res.json())
         .then(data => {
+
             appData = data;
 
             renderTaskStats();
             renderTeam();
+            renderOverdueTasks();
+            renderCompletedTasks();
         });
 
-    // =========================
-    // TASK COUNTS
-    // =========================
-    function renderTaskStats() {
+    function getMemberName(id){
+
+        const member = appData.team.find(
+            member => member.id === id
+        );
+
+        return member ? member.name : "Unknown";
+    }
+
+    function renderTaskStats(){
 
         let counts = {
-            pending: 0,
-            "in-progress": 0,
-            review: 0,
-            completed: 0
+            pending:0,
+            "in-progress":0,
+            review:0,
+            completed:0
         };
 
         appData.tasks.forEach(task => {
-            if (counts[task.status] !== undefined) {
+
+            if(counts[task.status] !== undefined){
                 counts[task.status]++;
             }
         });
@@ -34,61 +43,127 @@ document.addEventListener("DOMContentLoaded", () => {
             task => task.status !== "completed"
         ).length;
 
-        
-        const today = new Date();
-        today.setHours(0,0,0,0);
+        document.getElementById("activeTaskCount").innerText =
+            activeTasks;
 
-        let completedToday = 0;
+        document.getElementById("pendingCount").innerText =
+            counts.pending;
 
-        appData.tasks.forEach(task => {
+        document.getElementById("progressCount").innerText =
+            counts["in-progress"];
 
-            if (task.status === "completed" && task.completedOn) {
+        document.getElementById("reviewCount").innerText =
+            counts.review;
 
-                const completedDate = new Date(task.completedOn);
-                completedDate.setHours(0,0,0,0);
+        document.getElementById("completedCount").innerText =
+            counts.completed;
+    }
 
-                if (completedDate.getTime() === today.getTime()) {
-                    completedToday++;
-                }
-            }
+    function renderTeam(){
+
+        const container =
+            document.getElementById("teamList");
+
+        container.innerHTML = "";
+
+        appData.team.forEach(member => {
+
+            container.innerHTML += `
+                <div class="team-member-admin">
+
+                    <div class="team-avatar-admin"></div>
+
+                    <div>
+
+                        <div class="team-name-admin">
+                            ${member.name}
+                        </div>
+
+                        <div class="team-role-admin">
+                            ${member.role}
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
         });
-
-        document.querySelector(".circle").innerText = activeTasks;
-
-        document.getElementById("pendingCount").innerText = counts.pending;
-        document.getElementById("progressCount").innerText = counts["in-progress"];
-        document.getElementById("reviewCount").innerText = counts.review;
-        document.getElementById("completedCount").innerText = completedToday;
     }
 
-    // =========================
-    // TEAM LIST
-    // =========================
-    function renderTeam() {
+    function renderOverdueTasks(){
 
-    const container = document.getElementById("team-list");
+        const container =
+            document.getElementById("overdueList");
 
-    if (!container) {
-        console.warn("team-list not found on this page");
-        return;
+        const today = new Date();
+
+        const overdueTasks =
+            appData.tasks.filter(task => {
+
+                return task.status !== "completed" &&
+                    new Date(task.due) < today;
+            });
+
+        container.innerHTML = "";
+
+        overdueTasks.forEach(task => {
+
+            container.innerHTML += `
+                <div class="dashboard-task-admin">
+
+                    <div class="task-icon-admin"></div>
+
+                    <div>
+
+                        <div class="dashboard-task-title-admin">
+                            ${task.title}
+                        </div>
+
+                        <div class="dashboard-task-sub-admin">
+                            Assigned To ${getMemberName(task.assignedTo)}
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+        });
     }
 
-    container.innerHTML = "";
+    function renderCompletedTasks(){
 
-    appData.team.forEach(member => {
+        const container =
+            document.getElementById("completedList");
 
-        const div = document.createElement("div");
-        div.className = "team-item";
+        const completed =
+            appData.tasks.filter(
+                task => task.status === "completed"
+            );
 
-        div.innerHTML = `
-            <div class="avatar"></div>
-            <div>
-                <div class="name">${member.name}</div>
-                <div class="role">${member.role}</div>
-            </div>
-        `;
+        container.innerHTML = "";
 
-        container.appendChild(div);
-    });
-}
+        completed.forEach(task => {
+
+            container.innerHTML += `
+                <div class="dashboard-task-admin">
+
+                    <div class="task-icon-admin"></div>
+
+                    <div>
+
+                        <div class="dashboard-task-title-admin">
+                            ${task.title}
+                        </div>
+
+                        <div class="dashboard-task-sub-admin">
+                            Assigned To ${getMemberName(task.assignedTo)}
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+        });
+    }
+
 });

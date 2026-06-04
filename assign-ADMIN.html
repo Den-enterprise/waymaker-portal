@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Waymaker Admin Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="styles/styles.css">
+</head>
+
+<body>
+
+<div class="d-flex">
+
+    <!-- ========================================= -->
+    <!-- SIDEBAR -->
+    <!-- ========================================= -->
+
+    <div class="sidebar">
+
+        <div>
+
+            <div class="sidebar-top text-center">
+
+                <img
+                    src="assets/login-logo.webp"
+                    class="sidebar-logo"
+                    alt="Waymaker">
+
+            </div>
+
+            <hr>
+
+            <div class="sidebar-menu">
+
+                <a href="dashboard-ADMIN.html">
+
+                    <div class="menu-item">
+
+                        <img src="assets/icons/dashboard.webp">
+
+                        <span>Dashboard</span>
+
+                    </div>
+
+                </a>
+
+                <a href="toreview-ADMIN.html">
+
+                    <div class="menu-item ">
+
+                        <img src="assets/icons/toreview.webp">
+
+                        <span>To Review</span>
+
+                    </div>
+
+                </a>
+
+                <a href="assign-ADMIN.html">
+
+                    <div class="menu-item active">
+
+                        <img src="assets/icons/assign.webp">
+
+                        <span>Assign</span>
+
+                    </div>
+
+                </a>
+
+                <a href="members-ADMIN.html">
+
+                    <div class="menu-item">
+
+                        <img src="assets/icons/members.webp">
+
+                        <span>Members</span>
+
+                    </div>
+
+                </a>
+
+                <a href="alerts-ADMIN.html">
+
+                    <div class="menu-item">
+
+                        <img src="assets/icons/alert-admin.webp">
+
+                        <span>Send Alert</span>
+
+                    </div>
+
+                </a>
+
+                <a href="client-details-admin.html">
+
+                    <div class="menu-item">
+
+                        <img src="assets/icons/client-details.webp">
+
+                        <span>Client Details</span>
+
+                    </div>
+
+                </a>
+
+                <a href="calendar-admin.html">
+
+                    <div class="menu-item">
+
+                        <img src="assets/icons/calendar.webp">
+
+                        <span>Calendar</span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <a href="settings.html">
+
+                <div class="menu-item setting-menu-item">
+
+                    <img src="assets/icons/settings.webp">
+
+                    <span>Settings</span>
+
+                </div>
+
+            </a>
+
+            <div class="profile">
+
+                <div class="avatar"></div>
+
+                <div>
+
+                    <div class="name name-sidebar">
+                        Denver
+                    </div>
+
+                    <div class="role">
+                        Video Editor
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MAIN CONTENT -->
+    <!-- ========================================= -->
+
+    <div class="main-content flex-grow-1">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <h1>Becoming Unstoppable!</h1>
+
+            <button class="signup-btn">
+
+                <img src="assets/icons/sign-out.webp">
+
+                Sign Out
+
+            </button>
+
+        </div>
+
+        <!-- DASHBOARD -->
+
+    <div class="container-fluid p-4">
+    <div class="assign-card-admin">
+
+        <h2 class="assign-title-admin">
+            Assign New Task
+        </h2>
+
+        <div class="row g-4">
+
+            <!-- TITLE -->
+
+            <div class="col-12">
+
+                <label class="assign-label-admin">
+                    Task Title
+                </label>
+
+                <input
+                    type="text"
+                    id="taskTitle"
+                    class="form-control assign-input-admin"
+                    placeholder="Enter task title">
+
+            </div>
+
+            <!-- CLIENT -->
+
+            <div class="col-md-6">
+
+                <label class="assign-label-admin">
+                    Client
+                </label>
+
+                <select
+                    id="clientSelect"
+                    class="form-select assign-input-admin">
+
+                    <option value="">
+                        Select Client
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- MEMBER -->
+
+            <div class="col-md-6">
+
+                <label class="assign-label-admin">
+                    Team Member
+                </label>
+
+                <select
+                    id="memberSelect"
+                    class="form-select assign-input-admin">
+
+                    <option value="">
+                        Assign Member
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- CLIENT PREVIEW -->
+
+            <div class="col-12">
+
+                <div
+                    id="selectedClientPreview"
+                    class="client-preview-admin d-none">
+
+                    <img
+                        id="selectedClientLogo"
+                        src=""
+                        alt="">
+
+                    <span id="selectedClientName"></span>
+
+                </div>
+
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="col-12">
+
+                <label class="assign-label-admin">
+                    Description
+                </label>
+
+                <textarea
+                    id="taskDescription"
+                    class="form-control assign-input-admin assign-textarea-admin"
+                    placeholder="Task description"></textarea>
+
+            </div>
+
+            <!-- RESOURCE -->
+
+            <div class="col-12">
+
+                <label class="assign-label-admin">
+                    Resource Link
+                </label>
+
+                <input
+                    type="url"
+                    id="taskResource"
+                    class="form-control assign-input-admin"
+                    placeholder="https://drive.google.com/...">
+
+            </div>
+
+            <!-- DUE DATE -->
+
+            <div class="col-md-4">
+
+                <label class="assign-label-admin">
+                    Due Date
+                </label>
+
+                <input
+                    type="date"
+                    id="taskDueDate"
+                    class="form-control assign-input-admin">
+
+            </div>
+
+        </div>
+
+        <div class="assign-footer-admin">
+
+            <button
+                id="assignTaskBtn"
+                class="assign-btn-admin">
+
+                Assign Task
+
+            </button>
+
+        </div>
+
+    </div>
+
+        </div>
+
+    </div>
+
+<!-- ========================================= -->
+<!-- CALL MODAL -->
+<!-- ========================================= -->
+
+<div class="call-modal" id="callModal">
+
+    <div class="call-box">
+
+        <h2>
+            You are Called For
+            <br>
+            A Meeting
+        </h2>
+
+        <div class="call-actions">
+
+            <audio id="callSound" preload="auto" loop>
+
+                <source
+                    src="assets/ring.wav"
+                    type="audio/mpeg">
+
+            </audio>
+
+            <button
+                class="call-btn join"
+                id="joinCallBtn">
+
+                <img
+                    src="assets/icons/answer.webp"
+                    alt="Join">
+
+                <span>Join Now</span>
+
+            </button>
+
+            <button
+                class="call-btn later"
+                id="laterCallBtn">
+
+                <img
+                    src="assets/icons/declined.webp"
+                    alt="Later">
+
+                <span>Later</span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="scripts/call.js"></script>
+<script src="scripts/assign-admin.js"></script>
+<script type="module" src="scripts/firebase-config.js"></script>
+
+</body>
+</html>

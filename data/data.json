@@ -1,8 +1,37 @@
 {
   "team": [
-    { "id": 1, "name": "Denver", "role": "Video Editor" },
-    { "id": 2, "name": "Alex", "role": "Graphic Designer" },
-    { "id": 3, "name": "Sam", "role": "Marketer" }
+    {
+      "id": 1,
+      "name": "Denver",
+      "role": "Video Editor",
+      "email": "denver@gmail.com",
+      "access": "creator",
+      "avatar": ""
+    },
+    {
+      "id": 2,
+      "name": "Alex",
+      "role": "Graphic Designer",
+      "email": "alex@gmail.com",
+      "access": "creator",
+      "avatar": ""
+    },
+    {
+      "id": 3,
+      "name": "Sam",
+      "role": "Marketer",
+      "email": "sam@gmail.com",
+      "access": "creator",
+      "avatar": ""
+    },
+    {
+      "id": 4,
+      "name": "Owner",
+      "role": "Administrator",
+      "email": "owner@gmail.com",
+      "access": "admin",
+      "avatar": ""
+    }
   ],
   "tasks": [
     {
@@ -66,6 +95,23 @@
       "link": "https://drive.google.com/...",
       "completedOn": "2026-04-26"
     }
-  ]
+  ],
+  "clients": [
+  {
+    "id": 1,
+    "name": "Nike",
+    "logo": "assets/client-logos/nike.webp"
+  },
+  {
+    "id": 2,
+    "name": "Adidas",
+    "logo": "assets/client-logos/adidas.webp"
+  },
+  {
+    "id": 3,
+    "name": "Internal",
+    "logo": "assets/client-logos/internal.webp"
+  }
+]
 }
 
